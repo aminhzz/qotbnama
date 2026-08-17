@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+
+/* ────────────────────────────────────────────────────────────────
+   فونت‌ها — همه محلی، بدون وابستگی به CDN
+   Estedad: متن و رابط کاربری (متغیر ۱۰۰–۹۰۰)
+   Gandom:  فقط تیترهای نمایشی
+   Vazirmatn: فقط داده و اعداد جدولی
+   ──────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Estedad';
+  src: url('../fonts/Estedad-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gandom';
+  src: url('../fonts/Gandom.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* ── پالت پایه ─────────────────────────────────────────────── */
+  --color-ink: #0f1a2e;
+  --color-ink-2: #16233d;
+  --color-ink-3: #1f3050;
+  --color-paper: #fbfaf7;
+  --color-paper-2: #f2efe9;
+  --color-saffron: #e8b84b;
+  --color-saffron-deep: #c99527;
+  --color-slate: #5a6b85;
+  --color-slate-2: #8b99ad;
+  --color-line: #e3ded4;
+
+  /* ── شش رنگ RIASEC — فقط درون شش‌ضلعی و نمودارها ──────────── */
+  --color-r: #c4622d;
+  --color-i: #3e7cb1;
+  --color-a: #a64b9e;
+  --color-s: #3fa34d;
+  --color-e: #d9483b;
+  --color-c: #5b6b8c;
+
+  /* ── تایپوگرافی ───────────────────────────────────────────── */
+  --font-display: 'Gandom', 'Estedad', system-ui, sans-serif;
+  --font-sans: 'Estedad', 'Vazirmatn', system-ui, sans-serif;
+  --font-data: 'Vazirmatn', 'Estedad', system-ui, sans-serif;
+
+  --text-eyebrow: 0.6875rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.14em;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-feature-settings: 'ss01';
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* اعداد فارسی در همه‌جا */
+  body {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-saffron);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-saffron);
+    color: var(--color-ink);
+  }
+
+  /* اسکرول‌بار روی زمینه‌ی جوهری */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-slate-2) transparent;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-data);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .num {
+    font-family: var(--font-data);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+    /* بدون این، علامت ٪ در همسایگی پرانتز یا متن فارسی جابه‌جا
+       می‌شود و «۳۰٪» به شکل «٪۳۰» دیده می‌شود */
+    unicode-bidi: isolate;
+  }
+
+  /* کارت کاغذی — سطح اصلی سؤالات */
+  .sheet {
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    box-shadow:
+      0 1px 2px rgb(15 26 46 / 0.04),
+      0 8px 28px -12px rgb(15 26 46 / 0.14);
+  }
+}
+
+/* ── چاپ ───────────────────────────────────────────────────── */
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-break {
+    break-before: page;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+  .sheet {
+    box-shadow: none !important;
+    border-color: #ccc !important;
+  }
+}

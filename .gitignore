@@ -1,0 +1,29 @@
+# وابستگی‌ها
+node_modules/
+
+# خروجی ساخت
+dist/
+*.tsbuildinfo
+
+# لاگ‌ها
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# محیط
+.env
+.env.local
+.env.*.local
+
+# ابزارهای ویرایش و سیستم‌عامل
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# کش‌ها
+.vite/
+.cache/
+coverage/

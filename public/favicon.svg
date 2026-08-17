@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- شش‌ضلعی هالند — همان نشانی که در سربرگ اپ استفاده می‌شود -->
+  <rect width="100" height="100" rx="22" fill="#0F1A2E"/>
+  <path d="M 50 12 L 82.9 31 L 82.9 69 L 50 88 L 17.1 69 L 17.1 31 Z"
+        fill="none" stroke="#E8B84B" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M 50 36 L 62.1 43 L 62.1 57 L 50 64 L 37.9 57 L 37.9 43 Z" fill="#E8B84B"/>
+</svg>
